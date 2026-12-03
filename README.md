@@ -6,7 +6,7 @@ Feed URL: https://rebelancap.github.io/kwn-feed/feed.xml
 
 ## How it works
 
-Every two hours the `Update feed` workflow runs `build_feed.py`, which:
+Every hour the `Update feed` workflow runs `build_feed.py`, which:
 
 1. Reads `https://kingworldnews.com/category/broadcast/feed/` (the site's
    own list of broadcast posts; it has no audio attached).
