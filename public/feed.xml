@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>King World News Broadcasts (unofficial)</title>
+<link>https://kingworldnews.com/category/broadcast/</link>
+<description>Unofficial personal feed of the King World News audio broadcasts, generated from kingworldnews.com.</description>
+<language>en-us</language>
+<itunes:author>King World News</itunes:author>
+<itunes:block>yes</itunes:block>
+<itunes:explicit>false</itunes:explicit>
+<itunes:image href="https://i1.sndcdn.com/avatars-000097296963-higoff-original.png"/>
+<image><url>https://i1.sndcdn.com/avatars-000097296963-higoff-original.png</url><title>King World News Broadcasts (unofficial)</title><link>https://kingworldnews.com/category/broadcast/</link></image>
+<lastBuildDate>Thu, 03 Dec 2026 09:57:10 +0000</lastBuildDate>
+<atom:link href="https://rebelancap.github.io/kwn-feed/feed.xml" rel="self" type="application/rss+xml"/>
+</channel>
+</rss>
