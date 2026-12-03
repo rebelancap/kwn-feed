@@ -1,1 +1,122 @@
-{}
+{
+ "https://kingworldnews.com/?p=393535": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-10-09-weekly-wrap-with-alasdair-macleod-2416061955.m4a",
+  "bytes": 8246229,
+  "duration": 676.278,
+  "guid": "https://kingworldnews.com/?p=393535",
+  "image": "https://i1.sndcdn.com/artworks-R60pQ6yw1wDotCau-2pYNLg-original.jpg",
+  "link": "https://kingworldnews.com/weekly-wrap-with-alasdair-macleod-10-10-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Fri, 09 Oct 2026 15:13:28 +0000",
+  "title": "WEEKLY WRAP with Alasdair Macleod",
+  "track_id": "2416061955"
+ },
+ "https://kingworldnews.com/?p=393537": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-10-09-tavi-costa-2416117596.m4a",
+  "bytes": 12176333,
+  "duration": 998.759,
+  "guid": "https://kingworldnews.com/?p=393537",
+  "image": "https://i1.sndcdn.com/artworks-dzfMzSKQhrfhQBAa-wFhKUA-original.jpg",
+  "link": "https://kingworldnews.com/tavi-costa-10-10-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Fri, 09 Oct 2026 17:05:02 +0000",
+  "title": "Tavi Costa",
+  "track_id": "2416117596"
+ },
+ "https://kingworldnews.com/?p=393575": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-10-16-weekly-wrap-with-alasdair-macleod-2420408307.m4a",
+  "bytes": 10039296,
+  "duration": 823.399,
+  "guid": "https://kingworldnews.com/?p=393575",
+  "image": "https://i1.sndcdn.com/artworks-td4YQtbqmXzWKmVf-wyrhMg-original.jpg",
+  "link": "https://kingworldnews.com/weekly-wrap-with-alasdair-macleod-10-17-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Fri, 16 Oct 2026 15:31:00 +0000",
+  "title": "WEEKLY WRAP with Alasdair Macleod",
+  "track_id": "2420408307"
+ },
+ "https://kingworldnews.com/?p=393577": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-10-16-nomi-prins-2420473380.m4a",
+  "bytes": 18662237,
+  "duration": 1530.769,
+  "guid": "https://kingworldnews.com/?p=393577",
+  "image": "https://i1.sndcdn.com/artworks-ZNtfJzmsddwgilOz-jQFHVQ-original.png",
+  "link": "https://kingworldnews.com/nomi-prins-10-17-2026-2/",
+  "mime": "audio/mp4",
+  "pubDate": "Fri, 16 Oct 2026 17:02:09 +0000",
+  "title": "Nomi Prins",
+  "track_id": "2420473380"
+ },
+ "https://kingworldnews.com/?p=393621": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-10-24-weekly-wrap-with-alasdair-macleod-2424992070.m4a",
+  "bytes": 9134358,
+  "duration": 749.081,
+  "guid": "https://kingworldnews.com/?p=393621",
+  "image": "https://i1.sndcdn.com/artworks-kz6JEm3kXjWyH2ir-t5Py1A-original.jpg",
+  "link": "https://kingworldnews.com/weekly-wrap-with-alasdair-macleod-10-24-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Sat, 24 Oct 2026 03:21:04 +0000",
+  "title": "WEEKLY WRAP with Alasdair Macleod",
+  "track_id": "2424992070"
+ },
+ "https://kingworldnews.com/?p=393655": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-10-31-james-turk-2429657418.m4a",
+  "bytes": 8952449,
+  "duration": 734.217,
+  "guid": "https://kingworldnews.com/?p=393655",
+  "image": "https://i1.sndcdn.com/artworks-0Iz44PSGipbYeMLp-rEELWQ-original.jpg",
+  "link": "https://kingworldnews.com/james-turk-10-31-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Sat, 31 Oct 2026 04:15:19 +0000",
+  "title": "James Turk",
+  "track_id": "2429657418"
+ },
+ "https://kingworldnews.com/?p=393706": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-11-06-weekly-wrap-with-alasdair-macleod-2433600918.m4a",
+  "bytes": 8209539,
+  "duration": 673.3,
+  "guid": "https://kingworldnews.com/?p=393706",
+  "image": "https://i1.sndcdn.com/artworks-L51TEnSyn7k329gq-nweDoA-original.jpg",
+  "link": "https://kingworldnews.com/weekly-wrap-with-alasdair-macleod-11-07-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Fri, 06 Nov 2026 21:28:40 +0000",
+  "title": "WEEKLY WRAP with Alasdair Macleod",
+  "track_id": "2433600918"
+ },
+ "https://kingworldnews.com/?p=393749": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-11-14-gerald-celente-2437990263.m4a",
+  "bytes": 12339502,
+  "duration": 1012.134,
+  "guid": "https://kingworldnews.com/?p=393749",
+  "image": "https://i1.sndcdn.com/artworks-jPCyMFdVN27AJUmT-stKzdQ-original.jpg",
+  "link": "https://kingworldnews.com/gerald-celente-11-14-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Sat, 14 Nov 2026 08:03:59 +0000",
+  "title": "Gerald Celente",
+  "track_id": "2437990263"
+ },
+ "https://kingworldnews.com/?p=393776": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-11-21-weekly-wrap-with-alasdair-macleod-2442058983.m4a",
+  "bytes": 12611964,
+  "duration": 1034.417,
+  "guid": "https://kingworldnews.com/?p=393776",
+  "image": "https://i1.sndcdn.com/artworks-h2y0O2kBOQQbQI78-VvtkMg-original.jpg",
+  "link": "https://kingworldnews.com/weekly-wrap-with-alasdair-macleod-11-21-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Sat, 21 Nov 2026 01:54:54 +0000",
+  "title": "WEEKLY WRAP with Alasdair Macleod",
+  "track_id": "2442058983"
+ },
+ "https://kingworldnews.com/?p=393779": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-11-21-nomi-prins-2442069456.m4a",
+  "bytes": 15745632,
+  "duration": 1291.514,
+  "guid": "https://kingworldnews.com/?p=393779",
+  "image": "https://i1.sndcdn.com/artworks-CXTQR0OzZinhVzol-o9AhUg-original.jpg",
+  "link": "https://kingworldnews.com/nomi-prins-11-21-2026-2/",
+  "mime": "audio/mp4",
+  "pubDate": "Sat, 21 Nov 2026 02:32:00 +0000",
+  "title": "Nomi Prins",
+  "track_id": "2442069456"
+ }
+}
