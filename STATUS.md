@@ -2,38 +2,38 @@
 
 ## Current state
 
-`build_feed.py` and the `Update feed` workflow are written and committed
-locally on `main`. The script is verified locally: it found, downloaded
-and built a valid feed for two real episodes (private SoundCloud tracks,
-96k AAC `.m4a`, about 15 MB per 20 minutes). Nothing is on GitHub yet, so
-there is no feed URL to subscribe to.
+Live. `rebelancap/kwn-feed` (public) runs the `Update feed` workflow
+hourly at :17. The feed is at
+`https://rebelancap.github.io/kwn-feed/feed.xml` and carries the 10 most
+recent broadcasts (2026-10-09 through 2026-11-21). Audio is stored in the
+`audio-2026` release as 96k AAC `.m4a`.
 
 ## Last round
 
-2026-12-03: built the pipeline. Local `--no-upload --limit 2` run passed
-(feed validates with `xmllint`). Creating the public repo
-`rebelancap/kwn-feed` was blocked by the permission classifier, so the
-upload, Pages deploy and Actions run are all untested.
+2026-12-03: published. First run fetched all 10 episodes from GitHub's
+runners with no blocking from kingworldnews.com or SoundCloud. Its Pages
+deploy step failed once ("No artifacts named github-pages") right after
+Pages was enabled; an immediate re-run deployed cleanly, so it is treated
+as a first-run hiccup. Verified from outside: feed returns 200
+`application/xml` and validates, the newest enclosure downloads in full
+(size matches the feed), plays for 21:32, and supports range requests.
+Not yet verified: subscribing in Overcast, and a scheduled (cron) run
+picking up a brand-new broadcast.
 
 ## Next steps
 
-1. Austin approves publishing; then from this directory:
-   `gh repo create rebelancap/kwn-feed --public --source . --push`
-2. `gh api -X POST repos/rebelancap/kwn-feed/pages -f build_type=workflow`
-3. `gh workflow run update.yml --repo rebelancap/kwn-feed`, watch it with
-   `gh run watch`. First run fetches the 10 newest broadcasts.
-4. Check `https://rebelancap.github.io/kwn-feed/feed.xml` loads and an
-   enclosure URL downloads, then add the feed URL in Overcast.
-5. If the run fails because kingworldnews.com or SoundCloud refuses
-   GitHub's runner IPs, fall back to running the script on the Mac on a
-   schedule (it only needs `gh`, `yt-dlp`, `ffmpeg`).
+1. Austin adds the feed URL in Overcast and confirms episodes play.
+2. After the next broadcast posts (usually Fri/Sat), confirm it appears:
+   `gh run list --repo rebelancap/kwn-feed -L 5` and check the feed.
+3. If the deploy step fails again with the missing-artifact error, split
+   the deploy into its own job (`needs: update`).
+4. Optional backfill of older episodes:
+   `gh workflow run update.yml --repo rebelancap/kwn-feed -f pages=5`.
 
 ## Open questions
 
-- Publish as a public repo under `rebelancap`? Required for Overcast to
-  reach the feed and audio. Default if unanswered: do nothing; stays local.
-- Repo name `kwn-feed` is fixed in README/CLAUDE.md; a different name
-  needs those updated (the script derives the feed URL from the repo).
+- Backfill older episodes? Default if unanswered: no, keep the latest 10
+  and accumulate from here.
 
 ## Live claims
 
