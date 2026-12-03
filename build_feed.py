@@ -8,6 +8,7 @@ release asset, and writes public/feed.xml.
 State lives in episodes.json so each episode is fetched once.
 """
 import argparse
+import html
 import datetime as dt
 import json
 import os
@@ -78,10 +79,37 @@ def site_items(pages):
     return items
 
 
-def find_track(post_url):
-    html = fetch(post_url)
+PROMO_RE = re.compile(
+    r"DIRECTIONS ON HOW|CLICK HERE|SPECIAL DISCOUNT|KWN SPECIAL|SUBSCRI|"
+    r"DUE TO POPULAR DEMAND|per year|Like what you heard|money-back",
+    re.I,
+)
+
+
+def find_desc(page):
+    """Guest intro from the post body: the first bio paragraphs, minus promos."""
+    m = re.search(r'(?s)<div class="post-content">(.*?)<!-- ', page)
+    if not m:
+        return []
+    out, total = [], 0
+    for p in re.findall(r"(?s)<p[^>]*>(.*?)</p>", m.group(1)):
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+        # Drop promo sentences, not the whole paragraph: bios often end in one.
+        text = " ".join(
+            x for x in re.split(r"(?<=[.!?])\s+", text) if not PROMO_RE.search(x)
+        )
+        if len(text) < 40 or text in out:
+            continue
+        out.append(text)
+        total += len(text)
+        if total >= 400 or len(out) == 3:
+            break
+    return out
+
+
+def find_track(page):
     # The embed URL is percent-encoded (sometimes twice) and &amp;-escaped.
-    text = html.replace("&amp;", "&").replace("&#038;", "&")
+    text = page.replace("&amp;", "&").replace("&#038;", "&")
     for _ in range(2):
         text = urllib.parse.unquote(text)
     m = TRACK_RE.search(text)
@@ -161,7 +189,10 @@ def write_feed(episodes, feed_url):
             f"<link>{escape(e['link'])}</link>",
             f'<guid isPermaLink="false">{escape(e["guid"])}</guid>',
             f"<pubDate>{escape(e['pubDate'])}</pubDate>",
-            f"<description>{escape(e['title'] + ' — ' + e['link'])}</description>",
+            "<description><![CDATA["
+            + "".join(f"<p>{escape(p)}</p>" for p in e.get("desc") or [])
+            + f'<p><a href="{escape(e["link"])}">{escape(e["link"])}</a></p>'
+            + "]]></description>",
             f'<enclosure url="{escape(e["audio_url"])}" length="{e["bytes"]}" '
             f'type="{e["mime"]}"/>',
             f"<itunes:duration>{hms(e.get('duration'))}</itunes:duration>",
@@ -173,6 +204,11 @@ def write_feed(episodes, feed_url):
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("\n".join(x))
     print(f"wrote {OUT} with {len(eps)} episodes")
+
+
+def save(episodes, args):
+    if not args.no_upload:
+        STATE.write_text(json.dumps(episodes, indent=1, sort_keys=True) + "\n")
 
 
 def main():
@@ -196,13 +232,20 @@ def main():
 
     for it in site_items(args.pages):
         known = episodes.get(it["guid"])
+        if known and known.get("audio_url") and "desc" not in known:
+            # Episodes added before descriptions existed: fill them in once.
+            try:
+                known["desc"] = find_desc(fetch(it["link"]))
+            except Exception as e:
+                print(f"no description for {it['link']}: {e}")
         if known and (known.get("audio_url") or known.get("skip")):
             continue
         if args.limit and done >= args.limit:
             break
         pub = parsedate_to_datetime(it["pubDate"])
         try:
-            track = find_track(it["link"])
+            page = fetch(it["link"])
+            track = find_track(page)
             if not track:
                 old = (now - pub).days >= RETRY_DAYS
                 print(f"no SoundCloud embed: {it['link']}" + (" (giving up)" if old else ""))
@@ -219,6 +262,7 @@ def main():
                 "duration": info.get("duration"),
                 "mime": MIME.get(info["ext"], "audio/mpeg"),
                 "image": info.get("thumbnail"),
+                "desc": find_desc(page),
             }
             if args.no_upload:
                 ep["audio_url"] = final.as_uri()
@@ -232,9 +276,9 @@ def main():
             failures += 1
             print(f"FAILED {it['link']}: {e}", file=sys.stderr)
         finally:
-            if not args.no_upload:
-                STATE.write_text(json.dumps(episodes, indent=1, sort_keys=True) + "\n")
+            save(episodes, args)
 
+    save(episodes, args)
     write_feed(episodes, feed_url)
     print(f"{done} new, {failures} failed")
     sys.exit(1 if failures else 0)
