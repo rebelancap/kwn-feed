@@ -781,5 +781,20 @@
   "pubDate": "Sat, 21 Nov 2026 02:32:00 +0000",
   "title": "Nomi Prins",
   "track_id": "2442069456"
+ },
+ "https://kingworldnews.com/?p=393837": {
+  "audio_url": "https://github.com/rebelancap/kwn-feed/releases/download/audio-2026/kwn-2026-12-05-james-turk-2450401161.m4a",
+  "bytes": 9060978,
+  "desc": [
+   "James Turk: Founder & Lead Director of Goldmoney, Inc (Toronto Exchange XAU) \u2013 In his latest book, MONEY AND LIBERTY, James Turk explains the inextricable link between liberty and politically honest money that only gold can provide. Drawing upon five decades of experience in international finance, he explains why national currencies and banking today are based on outdated ideas that have become harmful. He concludes that nature provides everything humanity needs to advance, including money. Gold is natural money."
+  ],
+  "duration": 743.151,
+  "guid": "https://kingworldnews.com/?p=393837",
+  "image": "https://i1.sndcdn.com/artworks-0Iz44PSGipbYeMLp-rEELWQ-original.jpg",
+  "link": "https://kingworldnews.com/james-turk-12-05-2026/",
+  "mime": "audio/mp4",
+  "pubDate": "Sat, 05 Dec 2026 01:54:55 +0000",
+  "title": "James Turk",
+  "track_id": "2450401161"
  }
 }
